@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eu Te Amo, Maria Paula</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Great+Vibes&display=swap');
+
+  :root {
+    --rose: #c0587a;
+    --blush: #f2c4ce;
+    --cream: #fdf6f0;
+    --deep: #1a0a0f;
+    --gold: #d4a373;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--deep);
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 10px; height: 10px;
+    background: var(--rose);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease;
+    mix-blend-mode: screen;
+  }
+
+  /* Floating petals */
+  .petals-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .petal {
+    position: absolute;
+    width: 8px; height: 12px;
+    background: radial-gradient(ellipse, #c0587a88, #f2c4ce33);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation: fall linear infinite;
+    opacity: 0;
+  }
+
+  @keyframes fall {
+    0%   { transform: translateY(-20px) rotate(0deg) translateX(0); opacity: 0; }
+    10%  { opacity: 0.7; }
+    90%  { opacity: 0.4; }
+    100% { transform: translateY(110vh) rotate(720deg) translateX(40px); opacity: 0; }
+  }
+
+  /* Stars background */
+  .stars {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background:
+      radial-gradient(1px 1px at 20% 30%, #ffffff44 0%, transparent 100%),
+      radial-gradient(1px 1px at 60% 10%, #ffffff33 0%, transparent 100%),
+      radial-gradient(1px 1px at 80% 50%, #ffffff22 0%, transparent 100%),
+      radial-gradient(1px 1px at 40% 70%, #ffffff44 0%, transparent 100%),
+      radial-gradient(1px 1px at 10% 80%, #ffffff33 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 20%, #ffffff55 0%, transparent 100%),
+      radial-gradient(1px 1px at 50% 90%, #ffffff22 0%, transparent 100%),
+      radial-gradient(2px 2px at 70% 60%, #ffffff33 0%, transparent 100%);
+  }
+
+  /* Main container */
+  .scene {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+
+  /* Intro section */
+  .intro {
+    text-align: center;
+    animation: fadeUp 2s ease forwards;
+    opacity: 0;
+  }
+
+  .subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    color: var(--gold);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    animation: fadeUp 2s ease 0.4s forwards;
+    opacity: 0;
+  }
+
+  .main-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(4rem, 12vw, 9rem);
+    color: var(--cream);
+    line-height: 0.9;
+    text-shadow: 0 0 80px #c0587a55;
+    margin-bottom: 8px;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 24px auto;
+    width: fit-content;
+    animation: fadeUp 2s ease 0.8s forwards;
+    opacity: 0;
+  }
+
+  .divider-line {
+    width: 80px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--rose), transparent);
+  }
+
+  .divider-heart {
+    color: var(--rose);
+    font-size: 1.2rem;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 4px #c0587a); }
+    50%       { transform: scale(1.3); filter: drop-shadow(0 0 12px #c0587a); }
+  }
+
+  .poem {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    line-height: 2;
+    color: #f2c4cecc;
+    max-width: 460px;
+    text-align: center;
+    animation: fadeUp 2s ease 1.2s forwards;
+    opacity: 0;
+  }
+
+  /* Video section */
+  .video-wrapper {
+    margin-top: 60px;
+    position: relative;
+    animation: fadeUp 2s ease 1.8s forwards;
+    opacity: 0;
+  }
+
+  .video-frame {
+    position: relative;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 0 60px #c0587a44, 0 0 120px #c0587a22;
+  }
+
+  .video-frame::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(45deg, var(--rose), transparent, var(--gold), transparent, var(--rose));
+    border-radius: 6px;
+    z-index: -1;
+    animation: borderGlow 4s linear infinite;
+    background-size: 400%;
+  }
+
+  @keyframes borderGlow {
+    0%, 100% { background-position: 0% 50%; }
+    50%       { background-position: 100% 50%; }
+  }
+
+  canvas#loveVideo {
+    display: block;
+    width: 360px;
+    height: 240px;
+    max-width: 90vw;
+  }
+
+  /* Final message */
+  .final-msg {
+    margin-top: 60px;
+    text-align: center;
+    opacity: 0;
+    animation: fadeUp 2s ease 2.4s forwards;
+  }
+
+  .eu-te-amo {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(3.5rem, 10vw, 7rem);
+    background: linear-gradient(135deg, var(--blush), var(--rose), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 30px #c0587a66);
+    animation: fadeUp 2s ease 2.4s forwards, shimmer 4s ease-in-out 4s infinite;
+    opacity: 0;
+  }
+
+  @keyframes shimmer {
+    0%, 100% { filter: drop-shadow(0 0 20px #c0587a44); }
+    50%       { filter: drop-shadow(0 0 50px #c0587aaa); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Floating hearts */
+  .floating-hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .heart-float {
+    position: absolute;
+    bottom: -40px;
+    font-size: 1.2rem;
+    animation: floatHeart linear infinite;
+    opacity: 0;
+    filter: drop-shadow(0 0 6px #c0587a88);
+  }
+
+  @keyframes floatHeart {
+    0%   { transform: translateY(0) scale(0.5) rotate(-10deg); opacity: 0; }
+    15%  { opacity: 0.8; }
+    85%  { opacity: 0.3; }
+    100% { transform: translateY(-110vh) scale(1.2) rotate(10deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="stars"></div>
+<div class="petals-bg" id="petals"></div>
+<div class="floating-hearts" id="hearts"></div>
+
+<div class="scene">
+  <div class="intro">
+    <p class="subtitle">para a minha princesa</p>
+    <h1 class="main-title">Maria Paula</h1>
+  </div>
+
+  <div class="divider">
+    <div class="divider-line"></div>
+    <span class="divider-heart">♥</span>
+    <div class="divider-line"></div>
+  </div>
+
+  <p class="poem">
+    Maria Paula, minha princesa,<br>
+    em cada olhar que te encontro,<br>
+    sinto o mundo parar...<br>
+    Você é o poema que eu não sabia<br>
+    que precisava escrever.
+  </p>
+
+  <div class="video-wrapper">
+    <div class="video-frame">
+      <canvas id="loveVideo" width="720" height="480"></canvas>
+    </div>
+  </div>
+
+  <div class="final-msg">
+    <p style="font-family:'Cormorant Garamond',serif; font-style:italic; color:var(--gold); letter-spacing:0.2em; font-size:clamp(0.85rem,2vw,1rem); margin-bottom:8px; text-transform:uppercase;">minha princesa</p>
+    <div class="eu-te-amo">Eu Te Amo</div>
+    <p style="font-family:'Great Vibes',cursive; font-size:clamp(2rem,5vw,3rem); color:var(--blush); margin-top:8px; opacity:0.85;">Maria Paula ♥</p>
+  </div>
+</div>
+
+<script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+});
+
+// Generate petals
+const petalsContainer = document.getElementById('petals');
+for (let i = 0; i < 28; i++) {
+  const p = document.createElement('div');
+  p.className = 'petal';
+  p.style.cssText = `
+    left: ${Math.random()*100}%;
+    width: ${6 + Math.random()*8}px;
+    height: ${8 + Math.random()*10}px;
+    animation-duration: ${7 + Math.random()*8}s;
+    animation-delay: ${Math.random()*10}s;
+    opacity: 0;
+  `;
+  petalsContainer.appendChild(p);
+}
+
+// Generate floating hearts
+const heartsContainer = document.getElementById('hearts');
+const heartSymbols = ['♥','❤','💕','💗'];
+for (let i = 0; i < 14; i++) {
+  const h = document.createElement('div');
+  h.className = 'heart-float';
+  h.textContent = heartSymbols[Math.floor(Math.random()*heartSymbols.length)];
+  h.style.cssText = `
+    left: ${Math.random()*100}%;
+    font-size: ${0.7 + Math.random()*1.2}rem;
+    animation-duration: ${9 + Math.random()*7}s;
+    animation-delay: ${Math.random()*12}s;
+  `;
+  heartsContainer.appendChild(h);
+}
+
+// Canvas video animation
+const canvas = document.getElementById('loveVideo');
+const ctx = canvas.getContext('2d');
+const W = canvas.width, H = canvas.height;
+
+let frame = 0;
+const totalFrames = 480; // ~8 seconds at 60fps
+
+// Particle system
+const particles = [];
+class Particle {
+  constructor(x, y, color, vx, vy) {
+    this.x = x; this.y = y;
+    this.color = color;
+    this.vx = vx || (Math.random()-0.5)*2;
+    this.vy = vy || -1 - Math.random()*2;
+    this.life = 1;
+    this.decay = 0.012 + Math.random()*0.01;
+    this.size = 2 + Math.random()*3;
+  }
+  update() {
+    this.x += this.vx;
+    this.y += this.vy;
+    this.vy += 0.04;
+    this.life -= this.decay;
+    this.size *= 0.995;
+  }
+  draw() {
+    ctx.save();
+    ctx.globalAlpha = this.life * 0.8;
+    ctx.fillStyle = this.color;
+    ctx.shadowBlur = 8;
+    ctx.shadowColor = this.color;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI*2);
+    ctx.fill();
+    ctx.restore();
+  }
+}
+
+// Heart path helper
+function heartPath(cx, cy, size) {
+  ctx.beginPath();
+  ctx.moveTo(cx, cy + size*0.3);
+  for (let t = 0; t <= Math.PI*2; t += 0.05) {
+    const x = cx + size * 16 * Math.pow(Math.sin(t), 3) / 17;
+    const y = cy - size * (13*Math.cos(t) - 5*Math.cos(2*t) - 2*Math.cos(3*t) - Math.cos(4*t)) / 17;
+    t === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+  }
+  ctx.closePath();
+}
+
+// Stars field
+const stars = Array.from({length: 80}, () => ({
+  x: Math.random()*W, y: Math.random()*H,
+  r: Math.random()*1.5,
+  twinkle: Math.random()*Math.PI*2
+}));
+
+// Shooting star
+let shootX = -50, shootY = 80, shootActive = false, shootTimer = 0;
+
+function drawScene(t) {
+  // Background gradient - deep dark romantic
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, '#0a0310');
+  bg.addColorStop(0.5, '#1a0822');
+  bg.addColorStop(1, '#0d0515');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // Stars
+  stars.forEach(s => {
+    s.twinkle += 0.03;
+    const alpha = 0.3 + 0.4 * Math.sin(s.twinkle);
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = '#ffffffcc';
+    ctx.shadowBlur = 4;
+    ctx.shadowColor = '#ffffff';
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI*2);
+    ctx.fill();
+    ctx.restore();
+  });
+
+  // Shooting star
+  shootTimer++;
+  if (shootTimer > 120 && !shootActive) {
+    shootActive = true;
+    shootX = -10; shootY = 60 + Math.random()*80;
+    shootTimer = 0;
+  }
+  if (shootActive) {
+    const trail = ctx.createLinearGradient(shootX-80, shootY+40, shootX, shootY);
+    trail.addColorStop(0, 'transparent');
+    trail.addColorStop(1, '#ffffffaa');
+    ctx.save();
+    ctx.strokeStyle = trail;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(shootX-80, shootY+40);
+    ctx.lineTo(shootX, shootY);
+    ctx.stroke();
+    ctx.restore();
+    shootX += 8; shootY -= 4;
+    if (shootX > W + 50) { shootActive = false; }
+  }
+
+  // Phase 1: Growing heart (frames 0-150)
+  if (t < 150) {
+    const progress = t / 150;
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const size = 40 * eased;
+
+    // Glow
+    ctx.save();
+    ctx.shadowBlur = 40 * progress;
+    ctx.shadowColor = '#c0587a';
+    const grad = ctx.createRadialGradient(W/2, H/2-20, 0, W/2, H/2-20, size*1.5);
+    grad.addColorStop(0, `rgba(192,88,122,${0.3*progress})`);
+    grad.addColorStop(1, 'transparent');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+
+    ctx.save();
+    heartPath(W/2, H/2-20, size);
+    const hGrad = ctx.createLinearGradient(W/2-size, H/2-size, W/2+size, H/2+size);
+    hGrad.addColorStop(0, '#f2c4ce');
+    hGrad.addColorStop(0.5, '#c0587a');
+    hGrad.addColorStop(1, '#8b1a3a');
+    ctx.fillStyle = hGrad;
+    ctx.shadowBlur = 30;
+    ctx.shadowColor = '#c0587a';
+    ctx.globalAlpha = progress;
+    ctx.fill();
+    ctx.restore();
+
+    // Spawn particles as heart grows
+    if (t % 3 === 0 && t > 30) {
+      const angle = Math.random() * Math.PI * 2;
+      const r = size * 0.9;
+      const px = W/2 + r * Math.cos(angle) * 0.7;
+      const py = H/2 - 20 + r * Math.sin(angle) * 0.6;
+      const colors = ['#f2c4ce','#c0587a','#d4a373','#ffffff'];
+      particles.push(new Particle(px, py, colors[Math.floor(Math.random()*colors.length)]));
+    }
+  }
+
+  // Phase 2: Beating heart (frames 150-320)
+  if (t >= 150 && t < 320) {
+    const beat = Math.sin((t - 150) * 0.15) * 0.12;
+    const size = 40 + beat * 40;
+
+    ctx.save();
+    const glow = ctx.createRadialGradient(W/2, H/2-20, 10, W/2, H/2-20, 100);
+    glow.addColorStop(0, 'rgba(192,88,122,0.35)');
+    glow.addColorStop(1, 'transparent');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+
+    ctx.save();
+    heartPath(W/2, H/2-20, size);
+    const hGrad = ctx.createLinearGradient(W/2-size, H/2-size, W/2+size, H/2+size);
+    hGrad.addColorStop(0, '#f2c4ce');
+    hGrad.addColorStop(0.5, '#c0587a');
+    hGrad.addColorStop(1, '#8b1a3a');
+    ctx.fillStyle = hGrad;
+    ctx.shadowBlur = 40 + beat*20;
+    ctx.shadowColor = '#c0587a';
+    ctx.fill();
+    ctx.restore();
+
+    // Sparkles
+    if (t % 6 === 0) {
+      const angle = Math.random() * Math.PI * 2;
+      const r = 36;
+      const px = W/2 + r * Math.cos(angle) * 1.1;
+      const py = H/2 - 20 + r * Math.sin(angle) * 0.85;
+      particles.push(new Particle(px, py, '#f2c4ce', (Math.random()-0.5)*3, -2-Math.random()*2));
+    }
+  }
+
+  // Phase 3: Text reveal + final glow (frames 320-480)
+  if (t >= 320) {
+    const prog = Math.min((t - 320) / 120, 1);
+    const eased = prog < 0.5 ? 4*prog*prog*prog : 1-Math.pow(-2*prog+2,3)/2;
+
+    // Glowing heart static
+    ctx.save();
+    const glow = ctx.createRadialGradient(W/2, H/2-40, 10, W/2, H/2-40, 120);
+    glow.addColorStop(0, `rgba(192,88,122,${0.4*eased})`);
+    glow.addColorStop(1, 'transparent');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+
+    ctx.save();
+    heartPath(W/2, H/2-40, 44);
+    const hGrad = ctx.createLinearGradient(W/2-44, H/2-80, W/2+44, H/2+10);
+    hGrad.addColorStop(0, '#f2c4ce');
+    hGrad.addColorStop(0.5, '#c0587a');
+    hGrad.addColorStop(1, '#8b1a3a');
+    ctx.fillStyle = hGrad;
+    ctx.shadowBlur = 50;
+    ctx.shadowColor = '#c0587a';
+    ctx.fill();
+    ctx.restore();
+
+    // "Maria Paula" small text above
+    ctx.save();
+    ctx.globalAlpha = eased;
+    ctx.textAlign = 'center';
+    ctx.font = `italic ${Math.floor(22 + 4*eased)}px 'Cormorant Garamond', serif`;
+    ctx.fillStyle = '#d4a373';
+    ctx.shadowBlur = 15 * eased;
+    ctx.shadowColor = '#d4a373';
+    ctx.fillText('minha princesa, Maria Paula', W/2, H - 120);
+    ctx.restore();
+
+    // "Eu Te Amo" text
+    ctx.save();
+    ctx.globalAlpha = eased;
+    ctx.textAlign = 'center';
+    ctx.shadowBlur = 30 * eased;
+    ctx.shadowColor = '#c0587a';
+
+    // Glow layer
+    ctx.font = `italic ${Math.floor(52 + 8*eased)}px 'Great Vibes', cursive`;
+    ctx.fillStyle = `rgba(192,88,122,${0.4*eased})`;
+    ctx.fillText('Eu Te Amo', W/2, H - 80);
+
+    // Main text with gradient
+    const tGrad = ctx.createLinearGradient(W/2-140, 0, W/2+140, 0);
+    tGrad.addColorStop(0, '#f2c4ce');
+    tGrad.addColorStop(0.5, '#ffffff');
+    tGrad.addColorStop(1, '#d4a373');
+    ctx.fillStyle = tGrad;
+    ctx.font = `italic ${Math.floor(52 + 8*eased)}px 'Great Vibes', cursive`;
+    ctx.fillText('Eu Te Amo', W/2, H - 80);
+    ctx.restore();
+
+    // Burst particles at start of phase
+    if (t === 320) {
+      for (let i = 0; i < 40; i++) {
+        const angle = (Math.PI * 2 * i) / 40;
+        particles.push(new Particle(
+          W/2 + Math.cos(angle)*40,
+          H/2 - 40 + Math.sin(angle)*35,
+          i % 3 === 0 ? '#f2c4ce' : i % 3 === 1 ? '#c0587a' : '#d4a373',
+          Math.cos(angle)*4, Math.sin(angle)*4 - 2
+        ));
+      }
+    }
+
+    if (t % 8 === 0 && t < 420) {
+      const angle = Math.random()*Math.PI*2;
+      particles.push(new Particle(
+        W/2 + (Math.random()-0.5)*80,
+        H/2 - 40 + (Math.random()-0.5)*60,
+        '#f2c4ce', (Math.random()-0.5)*2, -1-Math.random()*2
+      ));
+    }
+  }
+
+  // Update & draw particles
+  for (let i = particles.length-1; i >= 0; i--) {
+    particles[i].update();
+    particles[i].draw();
+    if (particles[i].life <= 0) particles.splice(i, 1);
+  }
+}
+
+function animate() {
+  drawScene(frame);
+  frame++;
+  if (frame < totalFrames) {
+    requestAnimationFrame(animate);
+  } else {
+    // Loop back to beating heart phase
+    frame = 150;
+    requestAnimationFrame(animate);
+  }
+}
+
+// Start after a short delay
+setTimeout(() => {
+  // Load Great Vibes font before animating
+  document.fonts.load("italic 52px 'Great Vibes'").then(() => {
+    animate();
+  }).catch(() => animate());
+}, 600);
+</script>
+</body>
+</html>
